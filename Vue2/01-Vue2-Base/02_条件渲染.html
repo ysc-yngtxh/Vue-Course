@@ -48,7 +48,8 @@
         <h3 v-else-if="tab==='2'">新闻页</h3>
         <h3 v-else>个人中心</h3>
 
-        <button @click="tabChange" data-id="1">首页</button><!--固定写法：data-什么什么-->
+        <!-- HTML5 规范允许开发者使用以 data- 开头的自定义属性来存储私有数据，固定写法：data-什么什么 -->
+        <button @click="tabChange" data-id="1">首页</button>
         <button @click="tabChange" data-id="2">新闻页</button>
         <button @click="tabChange" data-id="3">个人中心</button>
     </div>
