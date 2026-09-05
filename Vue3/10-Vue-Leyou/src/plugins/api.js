@@ -4,7 +4,6 @@ import router from '../router'
 
 // 响应拦截器
 axios.interceptors.response.use(response => {
-    // 业务逻辑错误
     if (response.status === 200) {
         if (response.data.code === 110 || response.data.code === 111 || response.data.code === 401 || response.data.code === 402 || response.data.code === 403 || response.data.code === 404) {
             ElMessage.error(response.data.message);

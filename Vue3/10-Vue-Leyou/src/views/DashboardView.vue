@@ -10,7 +10,7 @@
       </v-col>
 
       <v-col xs10 md6>
-        <v-card >
+        <v-card>
           <v-card-text class="px2">
             <div ref="pie" style="width: 100%;height:350px"></div>
           </v-card-text>
@@ -27,12 +27,10 @@ require('echarts/lib/chart/bar');
 require('echarts/lib/chart/pie');
 
 export default {
-  data(){
-    return {
-
-    }
+  data() {
+    return {}
   },
-  mounted(){
+  mounted() {
     this.$nextTick(() => {
       let sale = echarts.init(this.$refs.sale);
 
@@ -44,10 +42,10 @@ export default {
         },
         tooltip: {},
         legend: {
-          data:['销量']
+          data: ['销量']
         },
         xAxis: {
-          data: ["小龙虾","大闸蟹","田螺","田鸡","鸽子肉","猪大腿"]
+          data: ["小龙虾", "大闸蟹", "田螺", "田鸡", "鸽子肉", "猪大腿"]
         },
         yAxis: {},
         series: [{
@@ -67,17 +65,17 @@ export default {
         title: {
           text: '访问来源'
         },
-        series : [
+        series: [
           {
             name: '访问来源',
             type: 'pie',
             radius: '55%',
-            data:[
-              {value:235, name:'视频广告'},
-              {value:274, name:'联盟广告'},
-              {value:310, name:'邮件营销'},
-              {value:335, name:'直接访问'},
-              {value:400, name:'搜索引擎'}
+            data: [
+              {value: 235, name: '视频广告'},
+              {value: 274, name: '联盟广告'},
+              {value: 310, name: '邮件营销'},
+              {value: 335, name: '直接访问'},
+              {value: 400, name: '搜索引擎'}
             ]
           }
         ],

@@ -161,7 +161,8 @@ fullCreated();  // 在钩子函数created之前执行方法
 
 <!--守卫不能写在setup语法糖里，只能重新写在script-->
 <script>
-import { defineComponent } from 'vue';
+import {defineComponent} from 'vue';
+
 export default defineComponent({
   beforeRouteEnter(to, from, next) {
     console.log(to)
@@ -192,6 +193,7 @@ body::-webkit-scrollbar {
   width: 0 !important;
   height: 0;
 }
+
 .box {
   width: 90%;
 }

@@ -1,4 +1,3 @@
-
 const {defineConfig} = require('@vue/cli-service')
 
 /*
@@ -19,13 +18,13 @@ const {defineConfig} = require('@vue/cli-service')
 let proxyObj = {}
 
 proxyObj['/'] = {
-    // webSocket,这个不重要，现在不理解也没事儿
+    // webSocket   // 这个不重要，现在不理解也没事儿
     ws: false,
-    //目标地址
+    // 目标地址
     target: 'http://localhost:8080',
-    //发送请求头host会被设置target
+    // 发送请求头host会被设置target
     changeOrigin: true,
-    //不重写请求地址
+    // 不重写请求地址
     pathReWrite: {
         '^/': '/'
     }

@@ -1,5 +1,5 @@
 <template>
-  <v-card height="auto" min-height="660px" >
+  <v-card height="auto" min-height="660px">
     <v-container>
       <v-row>
         <v-col>
@@ -53,7 +53,7 @@ const getCategoryList = (pid) => {
 getCategoryList(0);
 
 // 监听输入框的过滤条件
-watch( (filterText), (val) => {
+watch((filterText), (val) => {
   tree.value.filter(val);
 })
 
@@ -87,7 +87,7 @@ const loadChildren = (node, resolve) => {   // node为当前点击的节点，re
     setTimeout(() => {
       return resolve(title)
     }, 500)
-  }).catch(() =>  {
+  }).catch(() => {
     console.log("商品分类的叶子节点没查到!")
     return resolve([])
   })
