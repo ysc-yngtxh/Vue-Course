@@ -29,7 +29,7 @@
             // 因为没有语法糖<script setup>，无论是定义的 "变量" 或者 "函数" 都必须把名称放在最后return里面
             setup() {
                 // 通过 ref 创建的响应式数据，模板中可直接使用 {{ test }}（无需 .value）。
-                const test = ref(2025)
+                const test = ref(2027)
                 // 测试函数
                 const fun_test = () => {
                     test.value = test.value + 1
