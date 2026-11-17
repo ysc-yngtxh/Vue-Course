@@ -17,8 +17,8 @@
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "@vitejs/plugin-vue": "^5.2.4",
-    "@vitejs/plugin-vue-jsx": "^4.2.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@vitejs/plugin-vue-jsx": "^5.1.5",
     "@vue/tsconfig": "^0.7.0",
     "path": "^0.12.7",
     "typescript": "~5.8.3",

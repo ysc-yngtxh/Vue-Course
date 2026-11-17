@@ -82,7 +82,20 @@ export default defineConfig(({command, mode}: ConfigEnv): UserConfig => {
             reportCompressedSize: false, // 启用/禁用 brotli 压缩大小报告。 禁用该功能可能会提高大型项目的构建性能
             minify: 'esbuild',           // 项目压缩 :boolean | 'terser' | 'esbuild'
             chunkSizeWarningLimit: 1000, // chunk 大小警告的限制（以 kbs 为单位）默认：500
-            cssTarget: 'chrome61' // 防止 vite 将 rgba() 颜色转化为 #RGBA 十六进制符号的形式 (要兼容的场景是安卓微信中的 webview 时,它不支持 CSS 中的 #RGBA 十六进制颜色符号)
+            cssTarget: 'chrome61',       // 防止 vite 将 rgba() 颜色转化为 #RGBA 十六进制符号的形式 (要兼容的场景是安卓微信中的 webview 时,它不支持 CSS 中的 #RGBA 十六进制颜色符号)
+
+            // ******打印 + debugger清除配置******
+            // 测试环境保留打印
+            rolldownOptions: {
+                output: {
+                    minify: {
+                        compress: {
+                            dropConsole: VITE_DROP_CONSOLE, // 移除所有 console.*
+                            dropDebugger: VITE_DROP_CONSOLE // 移除 debugger
+                        }
+                    }
+                }
+            }
         },
         // ******resolver配置******
         resolve: {
@@ -95,11 +108,6 @@ export default defineConfig(({command, mode}: ConfigEnv): UserConfig => {
                 '#': resolve(__dirname, 'types'),
                 build: resolve(__dirname, 'build')
             }
-        },
-        // ******打印 + debugger清除配置******
-        // 测试环境保留打印
-        esbuild: {
-            pure: VITE_DROP_CONSOLE ? ['console.log', 'debugger'] : []
         },
 
         css: {
